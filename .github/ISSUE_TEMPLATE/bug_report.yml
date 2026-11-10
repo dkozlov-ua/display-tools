@@ -1,0 +1,106 @@
+name: Bug report
+description: Something is broken or behaving unexpectedly
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Before filing, please check [docs/troubleshooting.md](https://github.com/halideworks/gloam/blob/main/docs/troubleshooting.md).
+        SmartScreen warnings and a game resetting your gamma have known answers there.
+
+        Display problems depend on your Windows build, GPU driver, panel, and HDR state, so
+        the fields below are not bureaucracy. Without them a report usually turns into
+        several rounds of questions.
+
+  - type: textarea
+    id: what-happened
+    attributes:
+      label: What happened
+      description: What you did, what you expected, and what you got instead.
+      placeholder: |
+        1. Turned HDR on in Windows display settings
+        2. Chose gamma 2.2 for my main display in Gloam's window
+        3. Expected shadows to darken; nothing changed
+    validations:
+      required: true
+
+  - type: input
+    id: gloam-version
+    attributes:
+      label: Gloam version
+      description: Top right of Gloam's window, or the version in the setup's filename.
+      placeholder: "1.0.0"
+    validations:
+      required: true
+
+  - type: input
+    id: windows-version
+    attributes:
+      label: Windows version
+      description: Run `winver`, or Settings → System → About. Include the build number.
+      placeholder: "Windows 11 23H2, build 22631.4169"
+    validations:
+      required: true
+
+  - type: input
+    id: gpu
+    attributes:
+      label: GPU and driver version
+      description: The exact driver version matters, because driver updates change HDR behavior.
+      placeholder: "NVIDIA RTX 4070, driver 560.94"
+    validations:
+      required: true
+
+  - type: input
+    id: display
+    attributes:
+      label: Display model
+      description: Make, model, and panel technology if you know it. Note the connection type if it might matter.
+      placeholder: "LG 27GR93U (IPS), DisplayPort 1.4"
+    validations:
+      required: true
+
+  - type: dropdown
+    id: hdr-state
+    attributes:
+      label: Was Windows HDR on?
+      options:
+        - "HDR on"
+        - "HDR off"
+        - "Happens in both"
+        - "Not sure"
+    validations:
+      required: true
+
+  - type: dropdown
+    id: install-type
+    attributes:
+      label: How did you install Gloam?
+      options:
+        - "Release setup (Gloam-X.Y.Z-setup.exe)"
+        - "Built from source"
+    validations:
+      required: true
+
+  - type: checkboxes
+    id: diagnostics-attached
+    attributes:
+      label: Diagnostics bundle
+      description: |
+        **Export diagnostics** (the bug button at the bottom of Gloam's window). It writes a zip to `%LOCALAPPDATA%\Gloam\Diagnostics`
+        containing the log, sanitized settings, and your monitor and display-configuration
+        state. Drag it into this issue.
+
+        It is text-only and sanitized before writing, but it does describe your displays and
+        configuration, so look through it first if that concerns you.
+      options:
+        - label: I have attached a diagnostics bundle to this issue
+          required: true
+
+  - type: textarea
+    id: anything-else
+    attributes:
+      label: Anything else
+      description: Other color tools installed (DisplayCAL, vendor control panel settings), multi-monitor setup, when it started, screenshots or photos.
+    validations:
+      required: false
