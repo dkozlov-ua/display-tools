@@ -1,22 +1,22 @@
 <#
-    package.ps1 - build the Gloam setup.
+    package.ps1 - build the Display tools setup.
 
-      .\package.ps1                     the <Version> in src\Gloam\Gloam.csproj
+      .\package.ps1                     the <Version> in src\DisplayTools\DisplayTools.csproj
       .\package.ps1 -Version 1.2.0      another one (publish.ps1 passes it)
       ... -OutDir <dir>                 somewhere other than Releases\ (inside the repo)
 
     Writes, under OutDir (Releases\ by default, gitignored):
 
-      Gloam-X.Y.Z\              the package, staged: what the setup installs
-      Gloam-X.Y.Z-setup.exe     the setup - the one asset a GitHub release carries
+      DisplayTools-X.Y.Z\              the package, staged: what the setup installs
+      DisplayTools-X.Y.Z-setup.exe     the setup - the one asset a GitHub release carries
 
     WHAT GOES IN is a self-contained, multi-file `dotnet publish` of the app, README,
     LICENSE and THIRD_PARTY_NOTICES, compiled into a setup by Inno Setup 6 from
-    installer\Gloam.iss.
+    installer\DisplayTools.iss.
 
     The staged package is checked by scripts\Test-PublishOutput.ps1 (required
     files, then a launch smoke test against an isolated data folder) before the
-    setup is compiled, so a setup whose Gloam cannot start is never built.
+    setup is compiled, so a setup whose Display tools cannot start is never built.
 
     NEEDS the .NET SDK and Inno Setup 6 (winget install JRSoftware.InnoSetup).
 #>
@@ -27,7 +27,7 @@ param(
 
 $ErrorActionPreference = "Stop"
 
-$projectPath = "src\Gloam\Gloam.csproj"
+$projectPath = "src\DisplayTools\DisplayTools.csproj"
 
 # --- Helper Functions ---
 
@@ -113,7 +113,7 @@ if ($Version -notmatch '^\d+\.\d+\.\d+$') {
 
 $iscc = Find-Iscc
 $OutDir = Resolve-RepoChildPath $OutDir "Output directory"
-$name = "Gloam-$Version"
+$name = "DisplayTools-$Version"
 $stage = Remove-RepoChildDirectoryIfExists (Join-Path $OutDir $name) "Package staging directory"
 $setup = Join-Path $OutDir "$name-setup.exe"
 
@@ -131,7 +131,7 @@ Copy-Item -LiteralPath (Join-Path $repoRoot "README.md") -Destination $stage
 Copy-Item -LiteralPath (Join-Path $repoRoot "LICENSE.txt") -Destination $stage
 Copy-Item -LiteralPath (Join-Path $repoRoot "THIRD_PARTY_NOTICES.txt") -Destination $stage
 
-# 3. Does it start. The launch smoke runs Gloam.exe from the staging folder, so the
+# 3. Does it start. The launch smoke runs DisplayTools.exe from the staging folder, so the
 #    file list is taken before it and must be the same after: anything the smoke
 #    leaves there would otherwise ship.
 $files = Get-PackageFiles $stage
@@ -145,7 +145,7 @@ if ($extra.Count -gt 0) {
 # 4. The setup.
 Write-Host "--- Compiling $name-setup.exe ---"
 if (Test-Path -LiteralPath $setup) { Remove-Item -LiteralPath $setup -Force }
-& $iscc /Q "/DVersion=$Version" "/DSourceDir=$stage" "/O$OutDir" (Join-Path $repoRoot "installer\Gloam.iss")
+& $iscc /Q "/DVersion=$Version" "/DSourceDir=$stage" "/O$OutDir" (Join-Path $repoRoot "installer\DisplayTools.iss")
 if ($LASTEXITCODE -ne 0) { throw "ISCC failed ($LASTEXITCODE)" }
 if (-not (Test-Path -LiteralPath $setup -PathType Leaf)) { throw "ISCC did not write $setup" }
 $sha = (Get-FileHash -LiteralPath $setup -Algorithm SHA256).Hash.ToLowerInvariant()

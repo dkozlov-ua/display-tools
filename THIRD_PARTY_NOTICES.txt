@@ -1,7 +1,7 @@
-Gloam third-party notices
+Display tools third-party notices
 =========================
 
-This file summarizes third-party components redistributed with Gloam release
+This file summarizes third-party components redistributed with Display tools release
 artifacts. It is not a substitute for the full license texts shipped by those
 projects.
 

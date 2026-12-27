@@ -1,19 +1,19 @@
 using System;
 using System.Threading;
 
-namespace Gloam.TestSupport
+namespace DisplayTools.TestSupport
 {
     /// <summary>
-    /// One test at a time on the desktop, across test processes. <c>dotnet test src/Gloam.sln</c>
+    /// One test at a time on the desktop, across test processes. <c>dotnet test src/DisplayTools.sln</c>
     /// runs the unit and the UI test assemblies at the same time; a WPF window a unit test shows
-    /// takes the foreground, and Gloam's flyout, which hides when it loses activation, vanished
-    /// under a UI test that was waiting for it ("Timed out waiting for the Gloam window").
+    /// takes the foreground, and Display tools' flyout, which hides when it loses activation, vanished
+    /// under a UI test that was waiting for it ("Timed out waiting for the Display tools window").
     /// A named semaphore rather than a mutex: a test's setup and teardown need not run on the
     /// same thread, and a mutex must be released by the thread that took it.
     /// </summary>
     internal sealed class DesktopLock : IDisposable
     {
-        private const string Name = @"Local\Gloam.Tests.Desktop";
+        private const string Name = @"Local\DisplayTools.Tests.Desktop";
         private readonly Semaphore _semaphore;
         private int _released;
 

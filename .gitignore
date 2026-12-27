@@ -39,22 +39,7 @@ Thumbs.db
 Desktop.ini
 .DS_Store
 
-# Local marketing assets (before/after demo LUTs, scratch renders) - not shipped
-marketing-assets/
-
 # Packaging Artifacts
-argyll_cache/
-argyll_cache.zip
-argyll_cache_*/
-argyll_cache_*.zip
-Gloam_*.zip
 Releases/
-ReleasesNew/
 *.csv
-*.cal
-
-# Internal planning document. Kept locally, deliberately not published: it carries
-# competitive positioning, candid not-yet-validated notes, and unreleased plans that
-# should not be the first thing a visitor browses.
-ROADMAP.md
 

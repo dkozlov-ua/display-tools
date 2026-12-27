@@ -54,13 +54,13 @@ function Test-LaunchSmoke {
         return
     }
 
-    $exe = Join-Path $publishRoot "Gloam.exe"
+    $exe = Join-Path $publishRoot "DisplayTools.exe"
     if (-not (Test-Path -LiteralPath $exe -PathType Leaf)) {
-        Add-Failure "Cannot run launch smoke because Gloam.exe is missing."
+        Add-Failure "Cannot run launch smoke because DisplayTools.exe is missing."
         return
     }
 
-    $smokeRoot = Join-Path ([System.IO.Path]::GetTempPath()) ("GloamLaunchSmoke-" + [Guid]::NewGuid().ToString("N"))
+    $smokeRoot = Join-Path ([System.IO.Path]::GetTempPath()) ("DisplayToolsLaunchSmoke-" + [Guid]::NewGuid().ToString("N"))
     New-Item -ItemType Directory -Path $smokeRoot -Force | Out-Null
 
     try {
@@ -72,7 +72,7 @@ function Test-LaunchSmoke {
 
         $process = [System.Diagnostics.Process]::Start($psi)
         if ($process -eq $null) {
-            Add-Failure "Launch smoke failed to start Gloam.exe."
+            Add-Failure "Launch smoke failed to start DisplayTools.exe."
             return
         }
 
@@ -106,10 +106,10 @@ function Test-LaunchSmoke {
 }
 
 $requiredFiles = @(
-    "Gloam.exe",
-    "Gloam.dll",
-    "Gloam.Core.dll",
-    "Gloam.Interop.dll",
+    "DisplayTools.exe",
+    "DisplayTools.dll",
+    "DisplayTools.Core.dll",
+    "DisplayTools.Interop.dll",
     "README.md",
     "LICENSE.txt",
     "THIRD_PARTY_NOTICES.txt"
@@ -120,16 +120,6 @@ foreach ($file in $requiredFiles) {
 }
 
 Test-RequiredText "THIRD_PARTY_NOTICES.txt" "Hardcodet\.NotifyIcon\.Wpf" "tray icon library notice"
-
-# What older releases shipped and this one must not: the ArgyllCMS that calibration used and
-# the MHC2 profile templates. The setup also deletes them from an installation it updates.
-if (Test-Path -LiteralPath (Join-Path $publishRoot "argyll_cache")) {
-    Add-Failure "The package still contains argyll_cache."
-}
-$profileFiles = @(Get-ChildItem -LiteralPath $publishRoot -Filter "*.icm" -File)
-if ($profileFiles.Count -gt 0) {
-    Add-Failure "The package still contains ICM templates: $($profileFiles.Name -join ', ')."
-}
 
 Test-LaunchSmoke
 

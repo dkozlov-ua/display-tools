@@ -1,0 +1,55 @@
+using System;
+using System.IO;
+using DisplayTools.Core;
+using Xunit;
+
+namespace DisplayTools.Tests
+{
+    public sealed class ServiceDisposalTests
+    {
+        [Fact]
+        public void TimerBackedServices_AreIdempotentForTrayAndContainerShutdown()
+        {
+            string originalData = AppPaths.DataDir;
+            string originalRoaming = AppPaths.RoamingDataDir;
+            string tempDir = CreateTempDirectory();
+
+            try
+            {
+                AppPaths.UseDataDirectoriesForCurrentProcess(tempDir, Path.Combine(tempDir, "roaming"));
+
+                var apply = new GammaApplyService(new GammaRampWriter(new FakeGammaRamp()), new SettingsManager());
+
+                apply.Dispose();
+
+                // A second shutdown path must be a no-op, not an ObjectDisposedException.
+                apply.Dispose();
+            }
+            finally
+            {
+                AppPaths.UseDataDirectoriesForCurrentProcess(originalData, originalRoaming);
+                DeleteDirectory(tempDir);
+            }
+        }
+
+        private static string CreateTempDirectory()
+        {
+            string dir = Path.Combine(Path.GetTempPath(), "DisplayToolsServiceDisposalTests", Guid.NewGuid().ToString("N"));
+            Directory.CreateDirectory(dir);
+            return dir;
+        }
+
+        private static void DeleteDirectory(string dir)
+        {
+            try
+            {
+                if (Directory.Exists(dir))
+                    Directory.Delete(dir, recursive: true);
+            }
+            catch
+            {
+                // Best-effort cleanup for test temp files.
+            }
+        }
+    }
+}

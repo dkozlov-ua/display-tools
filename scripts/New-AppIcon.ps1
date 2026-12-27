@@ -1,10 +1,10 @@
 <#
 .SYNOPSIS
-    Draws Gloam's icons: src\Gloam\app.ico, app-media.ico, app-sdr.ico and app_icon.png.
+    Draws Display tools' icons: src\DisplayTools\app.ico, app-media.ico, app-sdr.ico and app_icon.png.
 
 .DESCRIPTION
     The icon is a disc, washed-out grey on one side and true black on the other: what SDR
-    content looks like in Windows HDR mode, and what Gloam's gamma correction gives back.
+    content looks like in Windows HDR mode, and what Display tools' gamma correction gives back.
 
     app.ico is the Normal profile's icon, in colour: the app, its window and the setup use
     it. The tray icon switches with the profile: app-media.ico adds a play badge for Media,
@@ -31,10 +31,10 @@ $ErrorActionPreference = 'Stop'
 Add-Type -AssemblyName PresentationCore, WindowsBase
 
 $Root = Split-Path -Parent $PSScriptRoot
-$IcoPath = Join-Path $Root 'src\Gloam\app.ico'
-$MediaIcoPath = Join-Path $Root 'src\Gloam\app-media.ico'
-$SdrIcoPath = Join-Path $Root 'src\Gloam\app-sdr.ico'
-$PngPath = Join-Path $Root 'src\Gloam\app_icon.png'
+$IcoPath = Join-Path $Root 'src\DisplayTools\app.ico'
+$MediaIcoPath = Join-Path $Root 'src\DisplayTools\app-media.ico'
+$SdrIcoPath = Join-Path $Root 'src\DisplayTools\app-sdr.ico'
+$PngPath = Join-Path $Root 'src\DisplayTools\app_icon.png'
 $IcoSizes = 16, 20, 24, 32, 40, 48, 64, 256
 $PngSize = 512
 $Variants = 'Normal', 'Media', 'Sdr'

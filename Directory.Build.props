@@ -11,10 +11,10 @@
     <ContinuousIntegrationBuild Condition="'$(CI)' == 'true'">true</ContinuousIntegrationBuild>
     <EnableWindowsTargeting Condition="'$(OS)' != 'Windows_NT'">true</EnableWindowsTargeting>
     <KnownAnalyzerBacklog>CA1305;CA1310;CA1401;CA1510;CA1513;CA1707;CA1711;CA1712;CA1716;CA1805;CA1822;CA1826;CA1838;CA1859;CA1861</KnownAnalyzerBacklog>
-    <NoWarn Condition="'$(GloamAnalyzerAudit)' != 'true'">$(NoWarn);$(KnownAnalyzerBacklog)</NoWarn>
+    <NoWarn Condition="'$(DisplayToolsAnalyzerAudit)' != 'true'">$(NoWarn);$(KnownAnalyzerBacklog)</NoWarn>
   </PropertyGroup>
 
-  <PropertyGroup Condition="'$(GloamStrictBuild)' == 'true'">
+  <PropertyGroup Condition="'$(DisplayToolsStrictBuild)' == 'true'">
     <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
     <WarningsNotAsErrors>NU1901;NU1902;NU1903;NU1904</WarningsNotAsErrors>
   </PropertyGroup>
