@@ -92,7 +92,7 @@ namespace DisplayTools
             StartsInBackground = HasArgument(args, StartupManager.BackgroundArgument) || ProfileCommandLine.IsTrayLaunch(args);
             ShowSignal = new EventWaitHandle(false, EventResetMode.AutoReset, ShowSignalName);
 
-            var app = new App();
+            var app = new App { IsStartedByMain = true };
             app.InitializeComponent();
             return app.Run();
         }

@@ -38,6 +38,7 @@ dotnet run --project src/DisplayTools.Cli -- lut 2.4 240 --shadow 40 --sdr
 - A module initializer redirects `AppPaths` to a per-process temp directory, so tests never touch the real `%LOCALAPPDATA%\DisplayTools`; `TempDataScope` gives a test its own. Any new code that owns a path on disk must go through `AppPaths`, or it bypasses that protection.
 - Two environment variables make an app the UI tests can drive without touching the user's: `DISPLAYTOOLS_PROFILE=<name>` (`AppProfile`) gives it its own data folder (`%LOCALAPPDATA%\DisplayTools-<name>`), single-instance mutex, show signal, `--profile-set` pipe and Run value; `DISPLAYTOOLS_SIMULATOR=<monitors.json>` (`Simulator`) replaces the real displays and records every ramp in `<monitors.json>.ramps.json` instead of writing to a GPU.
 - Screen capture of WPF windows on this HDR desktop comes out blank; look at the UI through `FlyoutWindowTests`' PNG instead.
+- Unit tests get the app's resources from `WpfTestHost.EnsureApp`. WPF queues `OnStartup` from the `App` constructor, not from `Run`, so it does nothing unless `Program.Main` set `IsStartedByMain`: otherwise a `new App()` in a test would start the real app, which writes the real displays' ramps and switches their HDR. The test process also names a simulator without displays.
 - `DisplayTools.Core` and `DisplayTools` both have `InternalsVisibleTo DisplayTools.Tests`, so tests use `internal` seams freely.
 
 ## Architecture

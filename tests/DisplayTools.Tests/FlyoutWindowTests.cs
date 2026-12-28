@@ -49,12 +49,6 @@ namespace DisplayTools.Tests
                 vm.Media.OverrideBrightness = true;
                 vm.IsMedia = true;
 
-                if (Application.Current == null)
-                {
-                    var app = new App();
-                    app.InitializeComponent();
-                }
-
                 var window = new MainWindow(vm) { Left = -20000, Top = -20000 };
                 window.Show();
                 WpfTestHost.Pump(TimeSpan.FromMilliseconds(300));
@@ -118,6 +112,19 @@ namespace DisplayTools.Tests
                 {
                     window.CloseForExit();
                 }
+            });
+        }
+
+        [Fact]
+        public void TheTests_NeverStartTheRealApp()
+        {
+            using var desktop = DesktopLock.Take();
+            WpfTestHost.Run(() =>
+            {
+                WpfTestHost.Pump(TimeSpan.FromMilliseconds(300));
+
+                // Every test closes its own window: one that is left was opened by App.OnStartup.
+                Assert.Empty(Application.Current.Windows.OfType<MainWindow>());
             });
         }
 
