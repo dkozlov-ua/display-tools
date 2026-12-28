@@ -13,7 +13,17 @@ internal static class TestProcessBootstrap
     {
         NormalizeWindir();
         RedirectAppDataAwayFromTheRealUser();
+        ReplaceTheRealDisplays();
     }
+
+    /// <summary>
+    /// App.CreateServices takes the real displays unless a simulator is named. Nothing here starts
+    /// the app (see WpfTestHost.EnsureApp); should a test ever do so, it finds no displays, rather
+    /// than dimming the developer's and switching their HDR.
+    /// </summary>
+    private static void ReplaceTheRealDisplays() =>
+        Environment.SetEnvironmentVariable(Simulator.EnvironmentVariable,
+            Path.Combine(AppPaths.DataDir, "no-displays.json"));
 
     /// <summary>
     /// WPF's native theme loader reads WINDIR directly. Some isolated test runners expose

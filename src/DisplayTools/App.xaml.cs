@@ -47,8 +47,17 @@ namespace DisplayTools
             return (settings, monitors, apply, hdr, reveal, openUrl);
         }
 
+        /// <summary>
+        /// Set by Program.Main alone. WPF queues OnStartup from the Application's constructor, not
+        /// from Run: a test that only wants the resources would start the real app too, and that
+        /// one writes the real displays' gamma ramps and turns their HDR on or off.
+        /// </summary>
+        internal bool IsStartedByMain { get; init; }
+
         protected override void OnStartup(StartupEventArgs e)
         {
+            if (!IsStartedByMain) return;
+
             // Display tools continues Gloam: on its first start it takes over Gloam's settings,
             // before they are read below.
             GloamImport.Result import = GloamImport.ImportSettings();
